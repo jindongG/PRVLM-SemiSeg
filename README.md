@@ -48,14 +48,6 @@ Training defaults to 30,000 iterations with four 96 × 96 × 96 patches per batc
 
 Training selects the highest validation Dice when a disjoint `val.list` is available. With the supplied splits, this applies to KiTS-Kidney among the four benchmarks. For the other three it saves the final EMA checkpoint. Pass `--save_last` to also save the final checkpoint on a dataset with validation. Testing defaults to averaging the two EMA-decoder probabilities before binarization, with connected-component postprocessing disabled. For historical runs that used the first decoder and connected-component postprocessing, set `--decoder first --nms 1`. The evaluation and checkpoint-selection defaults can change scores relative to older runs. Dice and Jaccard are printed as fractions. HD95 and directed ASD are measured in voxels on the preprocessed grid.
 
-## Pseudo-label reliability analysis
-
-Run the retrospective foreground reliability analysis from a full-model Spleen checkpoint. The script aggregates window-level probabilities, region alignment and semantic margins before applying the volume-level gate.
-
-```bash
-python tools/analyze_reliability.py --checkpoint Results/spleen20/fold_0/Last_Model_iter_30000.pth
-```
-
 ## Acknowledgements
 
 The dual-decoder multiplanar backbone builds on [Text-SemiSeg](https://arxiv.org/abs/2507.12382) and [SSL4MIS](https://github.com/HiLab-git/SSL4MIS). The vendored [OpenAI CLIP](https://github.com/openai/CLIP) code retains its [MIT license](model/CLIP/LICENSE).
