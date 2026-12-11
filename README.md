@@ -48,11 +48,9 @@ Training defaults to 30,000 iterations with four 96 × 96 × 96 patches per batc
 
 Training selects the highest validation Dice when a disjoint `val.list` is available. With the supplied splits, this applies to KiTS-Kidney among the four benchmarks. For the other three it saves the final EMA checkpoint. Pass `--save_last` to also save the final checkpoint on a dataset with validation. Testing defaults to averaging the two EMA-decoder probabilities before binarization, with connected-component postprocessing disabled. For historical runs that used the first decoder and connected-component postprocessing, set `--decoder first --nms 1`. The evaluation and checkpoint-selection defaults can change scores relative to older runs. Dice and Jaccard are printed as fractions. HD95 and directed ASD are measured in voxels on the preprocessed grid.
 
-## Ablation and analysis
+## Pseudo-label reliability analysis
 
-- `train.py --prompt_mode single` uses one textual description per class. Setting `--rtcl_weight 0` disables the RTCL term. Setting `--tur_weight 0 --tur_dca_weight 0` disables both reliability-weighted consistency and the mixing loss.
-- `train_plain_dca.py --tur_reliability_mode` supports `confidence`, `confidence_text`, `confidence_hn`, and `confidence_text_hn` with standard mixing for component analysis.
-- Run the retrospective foreground reliability analysis from a full-model Spleen checkpoint using the command below. The script aggregates window-level probabilities, region alignment and semantic margins before applying the volume-level gate.
+Run the retrospective foreground reliability analysis from a full-model Spleen checkpoint. The script aggregates window-level probabilities, region alignment and semantic margins before applying the volume-level gate.
 
 ```bash
 python tools/analyze_reliability.py --checkpoint Results/spleen20/fold_0/Last_Model_iter_30000.pth
